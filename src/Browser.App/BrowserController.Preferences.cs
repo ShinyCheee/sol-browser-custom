@@ -122,6 +122,7 @@ public sealed partial class BrowserController
         videoQuality = _settings.VideoQuality,
         fanEnabled = _settings.FanEnabled, fanTrigger = _settings.FanTrigger, wallpaperCustom = _settings.StartWallpaperCustom,
         theme = Math.Max(0, Array.IndexOf(Themes, _settings.Theme)),
+        pageScheme = Math.Max(0, Array.IndexOf(PageSchemes, _settings.PageScheme)),
         language = Math.Max(0, Array.IndexOf(Languages, _settings.Language)),
         spelling = _settings.Spelling,
         spellingLanguages = _pages.SpellingLanguages,
@@ -191,6 +192,17 @@ public sealed partial class BrowserController
         JsonFileStore.Save(AppPaths.Settings, _settings);
         _pages.ApplySettings(); // les sites reçoivent aussi la préférence clair ou sombre
         _bridge.BroadcastTheme();
+        if (_settingsOpen) _popup.Post(SettingsJson());
+    }
+
+    private static readonly string[] PageSchemes = ["theme", "light", "dark", "system"];
+
+    private void SetPageScheme(int index)
+    {
+        if (index < 0 || index >= PageSchemes.Length) return;
+        _settings.PageScheme = PageSchemes[index];
+        JsonFileStore.Save(AppPaths.Settings, _settings);
+        _pages.ApplySettings();
         if (_settingsOpen) _popup.Post(SettingsJson());
     }
 

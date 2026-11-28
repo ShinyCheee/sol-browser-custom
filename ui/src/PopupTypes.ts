@@ -81,6 +81,7 @@ export type Content =
       wallpaperCustom: boolean;
       shortcuts: { action: string; title: string; keys: string }[];
       theme: number;
+      pageScheme: number;
       language: number;
       spelling: number;
       spellingLanguages: string[];

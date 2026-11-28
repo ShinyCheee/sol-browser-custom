@@ -75,7 +75,9 @@ public sealed partial class PageHost
         var iCloud = (await core.Profile.GetBrowserExtensionsAsync()).Any(e => e.IsEnabled && e.Id is "pejdijmoenmkgeppbflobdenhhabjlaj" or "mfbcdcnpokpoajjciilocoachedjkima");
         core.Settings.IsPasswordAutosaveEnabled = settings.SavePasswords && !IsPrivate(id) && !iCloud;
         // Thème clair ou sombre imposé : les sites qui proposent les deux versions suivent le même choix.
-        core.Profile.PreferredColorScheme = settings.Theme switch
+        // Eigener Schalter für Webseiten; "theme" übernimmt wie bisher das Sol-Design.
+        var scheme = settings.PageScheme is "light" or "dark" or "system" ? settings.PageScheme : settings.Theme;
+        core.Profile.PreferredColorScheme = scheme switch
         {
             "light" => CoreWebView2PreferredColorScheme.Light,
             "dark" => CoreWebView2PreferredColorScheme.Dark,

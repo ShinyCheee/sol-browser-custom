@@ -73,6 +73,30 @@ export function SettingsAppearance({
       </div>
 
       <div className="theme-row" hidden={hidden}>
+        <span className="row-title">{t('Pages web', 'Websites')}</span>
+        <div className="popup-segment" role="radiogroup" aria-label={t('Pages web', 'Websites')}>
+          {[t('Comme le thème', 'Like theme'), t('Clair', 'Light'), t('Sombre', 'Dark'), t('Système', 'System')].map((label, index) => (
+            <Button
+              variant="ghost"
+              size="sm"
+              pressScale={0.97}
+              key={label}
+              role="radio"
+              aria-checked={(content.pageScheme ?? 0) === index}
+              className={`popup-seg-btn${(content.pageScheme ?? 0) === index ? ' active' : ''}`}
+              title={t(
+                'Version claire ou sombre demandée aux sites qui proposent les deux',
+                'Light or dark version requested from sites that offer both',
+              )}
+              onClick={() => send({ type: 'settings.set', id: 'pageScheme', index })}
+            >
+              {label}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      <div className="theme-row" hidden={hidden}>
         <span className="row-title">{t('Police', 'Font')}</span>
         <SolSelect
           id="font"

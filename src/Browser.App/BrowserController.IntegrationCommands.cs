@@ -82,6 +82,7 @@ public sealed partial class BrowserController
                     return true;
                 }
                 if (id == "theme") SetTheme(c.Index!.Value);
+                else if (id == "pageScheme") SetPageScheme(c.Index!.Value);
                 else if (id == "language") SetLanguage(c.Index!.Value);
                 else if (id == "font") SetFont(c.Index!.Value);
                 else if (id == "wallpaper") SetWallpaper(c.Index!.Value);

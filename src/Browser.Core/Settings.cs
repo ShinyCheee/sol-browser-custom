@@ -59,6 +59,8 @@ public sealed class Settings
     private int _videoQuality;
     public int VideoQuality { get => _videoQuality; set => _videoQuality = VideoQualitySelection.Preferences.Contains(value) ? value : 0; }
     public string Theme { get; set; } = "page";
+    /// <summary>Farbschema für Webseiten: "theme" (wie das Sol-Design), "light", "dark" oder "system" (Windows).</summary>
+    public string PageScheme { get; set; } = "theme";
     public bool TintTopbar { get; set; } = true;
     public bool TintSidebar { get; set; } = true;
     public bool TintMenus { get; set; } = true;
