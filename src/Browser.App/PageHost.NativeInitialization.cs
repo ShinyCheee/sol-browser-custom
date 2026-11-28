@@ -159,6 +159,10 @@ public sealed partial class PageHost
             if (!_views.TryGetValue(tab.Id, out var current) || current != view) return;
             // Une page qui n'a jamais annoncé son contenu reste affichable, sinon l'onglet resterait vide.
             if (!core.Source.StartsWith("https://start.sol/", StringComparison.Ordinal) && view.Opacity == 0) { view.Opacity = 1; ContentPainted?.Invoke(); }
+            // Webseiten ohne eigenen Hintergrund zeigen wie in jedem Browser Weiß, nicht die Farbe des Sol-Designs.
+            // Nur Sols eigene Seiten (Start, Notizen) behalten den Design-Hintergrund.
+            view.DefaultBackgroundColor = core.Source.StartsWith("https://start.sol/", StringComparison.Ordinal)
+                ? UiBridge.InitialBackground : Microsoft.UI.Colors.White;
             // Retour, avance ou arrêt sans nouvelle navigation annoncée : rien ne reprendra l'indicateur de chargement.
             if (!_navigation.ContainsKey(tab.Id)) { _loading.Remove(tab.Id); RuntimeChanged?.Invoke(); return; }
             // Une navigation remplacée ne peut ni arrêter le nouvel indicateur ni remplacer sa page.
